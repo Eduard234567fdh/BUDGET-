@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090c12">
+<title>Бюджет и капитал · PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090c12;
+  --panel:rgba(16,22,34,.82);
+  --panel-solid:#101622;
+  --panel2:#161f30;
+  --panel3:#1d293e;
+  --line:rgba(148,163,184,.14);
+  --line-strong:rgba(96,165,250,.38);
+  --tx:#f1f5f9;
+  --mut:#8c9bb0;
+  --g:#34d399;
+  --g-glow:rgba(52,211,153,.22);
+  --r:#fb7185;
+  --r-glow:rgba(251,113,133,.22);
+  --y:#fbbf24;
+  --b:#60a5fa;
+  --acc:#2dd4bf;
+  --rad:16px;
+  --rad-sm:11px;
+  --shadow:0 18px 44px -18px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.04);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100dvh;background:
+  radial-gradient(920px 500px at 15% -10%, rgba(52,211,153,.11), transparent 60%),
+  radial-gradient(860px 500px at 88% -5%, rgba(96,165,250,.14), transparent 58%),
+  linear-gradient(180deg, #080b10 0%, #0b0f17 100%);
+  color:var(--tx);font:15px/1.45 'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{padding-bottom:48px}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(9,12,18,.8);backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 14px;scrollbar-width:none;align-items:center}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{
+  flex:none;background:none;border:1px solid transparent;color:var(--mut);
+  padding:7px 13px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;
+  cursor:pointer;white-space:nowrap;transition:all .16s ease;
+}
+nav button:hover{color:var(--tx);background:rgba(22,31,48,.6)}
+nav button.on{
+  background:linear-gradient(135deg,rgba(96,165,250,.22),rgba(45,212,191,.16));
+  border-color:rgba(96,165,250,.48);color:#fff;font-weight:600;
+  box-shadow:0 4px 18px -6px rgba(96,165,250,.5);
+}
+
+h2{font-size:16.5px;font-weight:700;letter-spacing:-.01em;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h3{font-size:12px;margin:14px 0 8px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+
+.card{
+  background:var(--panel);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:var(--rad);
+  padding:16px;margin-top:14px;box-shadow:var(--shadow);
+  transition:border-color .2s ease;
+}
+.card:hover{border-color:rgba(148,163,184,.24)}
+
+.hero-card{
+  background:
+    radial-gradient(600px 240px at 85% 0%, rgba(96,165,250,.14), transparent 65%),
+    var(--panel);
+}
+.big{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:4px 0 6px}
+.mut{color:var(--mut)}.sm{font-size:12.5px}
+.g{color:var(--g)}.r{color:var(--r)}.y{color:var(--y)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,1fr)}.big{font-size:46px}}
+
+.mini{
+  background:rgba(11,16,26,.72);border:1px solid var(--line);
+  border-radius:13px;padding:12px 13px;transition:border-color .18s ease, transform .15s ease;
+}
+.mini:hover{border-color:rgba(148,163,184,.28);transform:translateY(-1px)}
+.mini b{display:block;font-size:17px;font-weight:700;margin-top:3px}
+
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:10px}
+input,select,textarea{
+  width:100%;background:rgba(10,14,22,.8);border:1px solid var(--line);
+  color:var(--tx);border-radius:var(--rad-sm);padding:10px 12px;font:inherit;min-width:0;
+  transition:border-color .18s ease, box-shadow .18s ease;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px rgba(96,165,250,.2)}
+label{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-bottom:4px}
+
+button.btn{
+  background:linear-gradient(135deg,#3b82f6 0%,#2dd4bf 100%);
+  color:#051018;border:0;border-radius:var(--rad-sm);padding:10px 15px;
+  font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 22px -8px rgba(59,130,246,.55);
+  transition:transform .12s ease, filter .18s ease, box-shadow .18s ease;
+}
+button.btn:hover:not(:disabled){filter:brightness(1.07)}
+button.btn:active:not(:disabled){transform:scale(.98)}
+button.btn.sec{background:var(--panel2);color:var(--tx);border:1px solid var(--line);box-shadow:none;font-weight:600}
+button.btn.sec:hover:not(:disabled){background:var(--panel3);border-color:rgba(148,163,184,.34)}
+button.btn.dng{background:rgba(251,113,133,.14);color:var(--r);border:1px solid rgba(251,113,133,.32);box-shadow:none}
+button.btn:disabled{opacity:.45;cursor:not-allowed}
+button.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px;padding:4px 8px;border-radius:8px}
+button.x:hover{background:rgba(251,113,133,.14);color:var(--r)}
+
+.seg{display:inline-flex;background:rgba(10,14,22,.85);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{background:none;border:0;color:var(--mut);padding:6px 12px;border-radius:8px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s ease}
+.seg button.on{background:var(--panel3);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+canvas{
+  width:100%;height:245px;display:block;touch-action:pan-y;
+  background:rgba(8,12,19,.55);border:1px solid var(--line);border-radius:12px;
+}
+
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.li .m{flex:1;min-width:0}
+.li .m div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.bar{height:9px;background:rgba(10,14,22,.85);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#34d399);transition:width .25s ease}
+.bar i.w{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.bar i.d{background:linear-gradient(90deg,#f43f5e,#fb7185)}
+
+.warn{
+  background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.32);
+  color:var(--y);border-radius:13px;padding:11px 14px;margin-top:14px;font-size:13.5px;
+}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--mut);margin-left:6px;vertical-align:middle}
+.badge.risk{background:rgba(251,113,133,.15);color:var(--r);border:1px solid rgba(251,113,133,.32)}
+
+.pos{background:rgba(11,16,26,.75);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-top:10px}
+.pos .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pos .d{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:10px;font-size:13px}
+.pos input{padding:6px 9px}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600;background:rgba(10,14,22,.6)}
+tr:last-child td{border-bottom:0}
+
+pre,.out{
+  white-space:pre-wrap;word-break:break-word;
+  background:#070a10;border:1px solid var(--line);border-radius:12px;
+  padding:13px;font:12.5px/1.55 'JetBrains Mono',monospace;margin:10px 0 0;
+}
+.out{font-family:'Inter',sans-serif;font-size:14px;border-color:rgba(96,165,250,.35);background:rgba(15,23,38,.88)}
+
+#toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+  background:var(--panel2);border:1px solid var(--line-strong);color:var(--tx);
+  padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;
+  transition:.22s ease;z-index:50;max-width:92vw;box-shadow:0 16px 40px rgba(0,0,0,.65);
+}
+#toast.show{opacity:1}
+ol{padding-left:20px;margin:10px 0;line-height:1.55}
+code{background:var(--panel2);border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:12px;word-break:break-all}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer}.chk input{width:auto;accent-color:var(--b)}
+
+@media(max-width:640px){
+  .card{padding:14px;border-radius:14px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="nav"></div></nav>
+<div class="wrap" id="app"></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const KEY='bf_v1';
+const DEF={tx:[],limits:{},rec:[],assets:{crypto:[],meme:[],trade:[]},snaps:[],set:{start:0,cur:'$',key:'',base:'start',deductCash:false}};
+const TABS=[['home','◈ Главная'],['budget','🧾 Бюджет'],['crypto','₿ Крипта'],['meme','◆ Мемкоины'],['trade','▤ Торговля'],['ai','✦ ИИ'],['set','⚙ Настройки']];
+const ROLE='Ты финансовый помощник. Покажи структуру трат, 3 реальные точки экономии и недельный лимит. Это не финансовый совет.';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let S=load(),TAB='home',CSV=null,AIOUT='',CH={pts:[]};
+
+function load(){
+  let o={};try{o=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const d=JSON.parse(JSON.stringify(DEF));
+  const s=Object.assign(d,o);
+  s.set=Object.assign({},DEF.set,o.set||{});
+  s.assets=Object.assign({crypto:[],meme:[],trade:[]},o.assets||{});
+  return s;
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Не удалось сохранить: '+e.message)}}
+function commit(){snap();persist();render()}
+
+const cur=()=>S.set.cur||'$';
+const fmt=n=>(+n||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=n=>fmt(n)+' '+cur();
+const sgn=n=>(n>0?'+':'')+fmt(n)+' '+cur();
+const cls=n=>n>0?'g':n<0?'r':'mut';
+function today(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const mkey=(d=today())=>d.slice(0,7);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2700)}
+function parseAmt(s){
+  s=String(s??'').trim();if(!s)return NaN;
+  let neg=/^\(.*\)$/.test(s)||/[-−–]/.test(s);
+  s=s.replace(/[^\d,.]/g,'');
+  const lc=s.lastIndexOf(','),ld=s.lastIndexOf('.');
+  if(lc>ld)s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');
+  const v=parseFloat(s);return isNaN(v)?NaN:(neg?-v:v);
+}
+function parseDate(s){
+  s=String(s||'').trim();let m;
+  if(m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+  if(m=s.match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})/)){let y=m[3];if(y.length==2)y='20'+y;return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}
+  return null;
+}
+const GUESS=[['Еда',/кафе|coffee|cafe|market|магаз|food|pizza|ресторан|glovo|lidl|billa|kaufland|fantastico|burger|bakery|пекар/i],
+['Транспорт',/uber|bolt|taxi|такси|metro|метро|fuel|бенз|shell|lukoil|omv|parking|парков|ticket|билет/i],
+['Подписки',/netflix|spotify|youtube|apple\.com|icloud|google|openai|subscription|подписк/i],
+['Жильё',/rent|аренд|комм|electric|water|internet|a1|vivacom|yettel/i],
+['Здоровье',/pharm|аптек|clinic|клиник|doctor|dent|gym|фитнес/i],
+['Покупки',/amazon|aliexpress|zara|h&m|ikea|ebay|shop|store|магазин/i]];
+const guess=d=>{for(const[c,r]of GUESS)if(r.test(d))return c;return 'Другое'};
+const cats=()=>[...new Set(['Еда','Транспорт','Жильё','Подписки','Развлечения','Здоровье','Покупки','Другое','Зарплата',...S.tx.map(t=>t.cat),...Object.keys(S.limits),...S.rec.map(r=>r.cat)].filter(Boolean))];
+
+const cash=()=>(+S.set.start||0)+S.tx.reduce((a,t)=>a+(t.type==='inc'?t.amount:-t.amount),0);
+function pos(p){const sg=p.side==='short'?-1:1;const pnl=(p.cur-p.entry)*p.qty*sg;const cost=p.entry*p.qty;return{pnl,cost,val:cost+pnl,pct:cost?pnl/cost*100:0}}
+function sec(k){return S.assets[k].reduce((a,p)=>{const x=pos(p);a.val+=x.val;a.pnl+=x.pnl;a.cost+=x.cost;return a},{val:0,pnl:0,cost:0})}
+function totals(){const c=cash(),cr=sec('crypto'),me=sec('meme'),tr=sec('trade');return{cash:c,crypto:cr,meme:me,trade:tr,total:c+cr.val+me.val+tr.val}}
+function snap(){
+  const T=totals(),s={t:Date.now(),total:T.total,c:T.cash,cr:T.crypto.val,me:T.meme.val,tr:T.trade.val};
+  const a=S.snaps,l=a[a.length-1];
+  if(a.length>1&&s.t-l.t<600000)a[a.length-1]=s;else a.push(s);
+  if(a.length>1500)a.splice(1,a.length-1500);
+}
+function monthSpend(){const m=mkey(),r={};S.tx.forEach(t=>{if(t.type==='exp'&&t.date.slice(0,7)===m)r[t.cat]=(r[t.cat]||0)+t.amount});return r}
+function addTx(o){S.tx.push(Object.assign({id:uid(),type:'exp',amount:0,cat:'Другое',date:today(),note:''},o))}
+
+function render(){
+  $('nav').innerHTML=TABS.map(([k,n])=>`<button class="${k===TAB?'on':''}" data-act="tab" data-v="${k}">${n}</button>`).join('');
+  const R={home:rHome,budget:rBudget,crypto:()=>rAssets('crypto'),meme:()=>rAssets('meme'),trade:()=>rAssets('trade'),ai:rAI,set:rSet};
+  $('app').innerHTML=R[TAB]();
+  if(TAB==='home')requestAnimationFrame(()=>drawChart());
+  if(TAB==='budget')renderCsv();
+}
+function txItem(t){
+  return `<div class="li"><div class="m"><div>${esc(t.note||t.cat)}</div><div class="sm mut">${esc(t.cat)} · <span class="mono">${esc(t.date)}</span></div></div>
+  <b class="mono ${t.type==='inc'?'g':''}">${t.type==='inc'?'+':'−'}${fmt(t.amount)}</b><button class="x" data-act="deltx" data-v="${t.id}" aria-label="Удалить">×</button></div>`;
+}
+function rHome(){
+  const T=totals(),b=baseVal(),d=T.total-b.v,p=b.v?d/Math.abs(b.v)*100:0;
+  const card=(n,v,pnl)=>`<div class="mini"><span class="mut sm">${n}</span><b class="mono">${money(v)}</b>${pnl==null?'':`<span class="sm mono ${cls(pnl)}">${sgn(pnl)}</span>`}</div>`;
+  return `<div class="card hero-card"><div class="mut sm">Общий капитал</div><div class="big mono">${money(T.total)}</div>
+  <div class="mono ${cls(d)}">${sgn(d)} (${d>=0?'+':''}${p.toFixed(2)}%) <span class="mut sm" style="font-family:Inter,sans-serif">к ${esc(b.label)}</span></div>
+  <div class="grid" style="margin-top:14px">${card('Кэш',T.cash)}${card('Крипта',T.crypto.val,T.crypto.pnl)}${card('Мемкоины',T.meme.val,T.meme.pnl)}${card('Торговля',T.trade.val,T.trade.pnl)}</div></div>
+  <div class="card"><h2><span>📈 Динамика капитала</span>
+  <span class="seg"><button class="${S.set.base==='start'?'on':''}" data-act="base" data-v="start">От старта</button><button class="${S.set.base==='week'?'on':''}" data-act="base" data-v="week">К неделе</button></span></h2>
+  <canvas id="chart"></canvas><div class="sm mut" id="chartinfo" style="min-height:18px;margin-top:8px">Зелёное — выше точки отсчёта, красное — ниже. Нажмите или проведите по графику.</div></div>
+  <div class="card"><h2><span>🕒 Последние операции</span></h2>${S.tx.length?[...S.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6).map(txItem).join(''):'<div class="mut">Пока пусто. Добавьте расход на вкладке «Бюджет» или загрузите демо в настройках.</div>'}</div>`;
+}
+function baseVal(){
+  const a=S.snaps;if(!a.length)return{v:totals().total,label:'старту'};
+  if(S.set.base==='week'){const lim=Date.now()-7*864e5;let b=a[0];for(const s of a){if(s.t<=lim)b=s;else break}return{v:b.total,label:'прошлой неделе'}}
+  return{v:a[0].total,label:'старту'};
+}
+function drawChart(hi){
+  const c=$('chart');if(!c)return;
+  const dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+  c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  let a=S.snaps.slice();
+  if(S.set.base==='week'){const lim=Date.now()-7*864e5;let i=0;a.forEach((s,k)=>{if(s.t<=lim)i=k});a=a.slice(i)}
+  if(a.length<2){x.fillStyle='#8c9bb0';x.font='14px Inter,sans-serif';x.textAlign='center';x.fillText('Недостаточно данных — внесите операции или активы',w/2,h/2);CH.pts=[];return}
+  const base=baseVal().v,vals=a.map(s=>s.total).concat(base);
+  let mn=Math.min(...vals),mx=Math.max(...vals);if(mn===mx){mn-=1;mx+=1}
+  const pad=(mx-mn)*.12;mn-=pad;mx+=pad;
+  const L=12,Rr=12,Tp=14,Bt=24,t0=a[0].t,t1=a[a.length-1].t||t0+1,span=Math.max(1,t1-t0);
+  const X=t=>L+(t-t0)/span*(w-L-Rr),Y=v=>Tp+(mx-v)/(mx-mn)*(h-Tp-Bt),by=Y(base);
+  const pts=a.map(s=>({x:X(s.t),y:Y(s.total),t:s.t,v:s.total}));CH.pts=pts;
+
+  x.strokeStyle='rgba(148,163,184,.08)';x.lineWidth=1;
+  for(let g=1;g<=3;g++){const gy=Tp+(h-Tp-Bt)*g/4;x.beginPath();x.moveTo(L,gy);x.lineTo(w-Rr,gy);x.stroke()}
+
+  const path=()=>{x.beginPath();x.moveTo(pts[0].x,pts[0].y);pts.forEach(p=>x.lineTo(p.x,p.y))};
+  [[0,by,'52,211,153'],[by,h,'251,113,133']].forEach(([y0,y1,rgb])=>{
+    x.save();x.beginPath();x.rect(0,y0,w,Math.max(0,y1-y0));x.clip();
+    path();x.lineTo(pts[pts.length-1].x,by);x.lineTo(pts[0].x,by);x.closePath();
+    const gr=x.createLinearGradient(0,Tp,0,h-Bt);
+    gr.addColorStop(0,`rgba(${rgb},.32)`);gr.addColorStop(1,`rgba(${rgb},.02)`);
+    x.fillStyle=gr;x.fill();
+    path();x.strokeStyle=`rgb(${rgb})`;x.lineWidth=2.4;x.lineJoin='round';x.stroke();x.restore();
+  });
+  x.setLineDash([5,5]);x.strokeStyle='rgba(148,163,184,.5)';x.lineWidth=1;x.beginPath();x.moveTo(L,by);x.lineTo(w-Rr,by);x.stroke();x.setLineDash([]);
+  x.fillStyle='#8c9bb0';x.font='11px JetBrains Mono,monospace';x.textAlign='left';x.fillText(new Date(t0).toLocaleDateString('ru-RU'),L,h-7);
+  x.textAlign='right';x.fillText(new Date(t1).toLocaleDateString('ru-RU'),w-Rr,h-7);
+  if(hi!=null&&pts[hi]){const p=pts[hi];x.strokeStyle='rgba(241,245,249,.45)';x.beginPath();x.moveTo(p.x,Tp);x.lineTo(p.x,h-Bt);x.stroke();
+    x.fillStyle=p.v>=base?'#34d399':'#fb7185';x.beginPath();x.arc(p.x,p.y,5.5,0,7);x.fill();
+    $('chartinfo').innerHTML=`<span class="mono">${new Date(p.t).toLocaleString('ru-RU')}</span> — <b class="mono">${money(p.v)}</b> <span class="mono ${cls(p.v-base)}">${sgn(p.v-base)}</span>`}
+}
+function chartHover(e){
+  if(!CH.pts.length)return;const r=e.target.getBoundingClientRect(),mx=e.clientX-r.left;
+  let bi=0,bd=1e9;CH.pts.forEach((p,i)=>{const d=Math.abs(p.x-mx);if(d<bd){bd=d;bi=i}});drawChart(bi);
+}
+
+function rBudget(){
+  const dl=`<datalist id="cats">${cats().map(c=>`<option value="${esc(c)}">`).join('')}</datalist>`;
+  const sp=monthSpend(),lims=Object.entries(S.limits);
+  const mk=mkey();
+  return dl+`<div class="card"><h2><span>➕ Новая операция</span></h2><form data-form="tx">
+  <div class="row"><div><label>Тип</label><select name="type"><option value="exp">Расход</option><option value="inc">Доход</option></select></div>
+  <div><label>Сумма</label><input name="amount" inputmode="decimal" placeholder="0.00" required></div>
+  <div><label>Категория</label><input name="cat" list="cats" placeholder="Еда" required></div>
+  <div><label>Дата</label><input name="date" type="date" value="${today()}" required></div></div>
+  <div class="row"><div style="grid-column:1/-1"><label>Комментарий</label><input name="note" placeholder="Кофе, супермаркет, перевод…"></div></div>
+  <button class="btn">Добавить операцию</button></form></div>
+
+  <div class="card"><h2><span>🎯 Лимиты на месяц</span></h2>
+  ${lims.length?lims.map(([c,l])=>{const s=sp[c]||0,p=l?s/l*100:0;return `<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span><b>${esc(c)}</b> <button class="x" data-act="dellim" data-v="${esc(c)}" style="font-size:15px">×</button></span><span class="mono sm ${p>100?'r':p>=80?'y':'mut'}">${fmt(s)} / ${fmt(l)} ${esc(cur())} · ${p.toFixed(0)}%</span></div><div class="bar"><i class="${p>100?'d':p>=80?'w':''}" style="width:${Math.min(100,p)}%"></i></div>${p>100?`<div class="sm r" style="margin-top:4px">Превышено на ${fmt(s-l)} ${esc(cur())}</div>`:p>=80?'<div class="sm y" style="margin-top:4px">Приближается к лимиту</div>':''}</div>`}).join(''):'<div class="mut sm" style="margin-bottom:10px">Лимиты по категориям пока не заданы.</div>'}
+  <form data-form="lim" class="row" style="margin:0;align-items:end"><div><label>Категория</label><input name="cat" list="cats" required></div><div><label>Лимит</label><input name="amount" inputmode="decimal" required></div><div><button class="btn sec" style="width:100%">Задать лимит</button></div></form></div>
+
+  <div class="card"><h2><span>🔁 Регулярные платежи</span></h2>
+  ${S.rec.map(r=>`<div class="li"><div class="m"><div><b>${esc(r.name)}</b></div><div class="sm mut">${esc(r.cat)} · <span class="mono">${r.day}</span>-го числа · ${r.type==='inc'?'доход':'расход'}</div></div><b class="mono">${fmt(r.amount)}</b>
+  <button class="btn ${r.done===mk?'sec':''}" data-act="payrec" data-v="${r.id}" ${r.done===mk?'disabled':''}>${r.done===mk?'✓ Записано':'Записать'}</button><button class="x" data-act="delrec" data-v="${r.id}">×</button></div>`).join('')||'<div class="mut sm">Подписки, аренда, связь и регулярные поступления.</div>'}
+  <form data-form="rec" style="margin-top:12px"><div class="row"><div><label>Название</label><input name="name" required placeholder="Аренда / подписка"></div><div><label>Сумма</label><input name="amount" inputmode="decimal" required></div><div><label>Категория</label><input name="cat" list="cats" required></div><div><label>День месяца</label><input name="day" type="number" min="1" max="31" value="1" required></div><div><label>Тип</label><select name="type"><option value="exp">Расход</option><option value="inc">Доход</option></select></div></div><button class="btn sec">Добавить платёж</button></form></div>
+
+  <div class="card"><h2><span>📥 Импорт CSV из банка</span></h2><input type="file" id="csvfile" accept=".csv,.txt,text/csv"><div id="csvbox"></div></div>
+
+  <div class="card"><h2><span>📒 Все операции <span class="badge mono">${S.tx.length}</span></span></h2>${[...S.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,100).map(txItem).join('')||'<div class="mut">Операций пока нет</div>'}${S.tx.length>100?'<div class="sm mut">Показаны последние 100</div>':''}</div>`;
+}
+function parseCSV(t){
+  t=t.replace(/^\uFEFF/,'');const first=t.split(/\r?\n/)[0];
+  const d=[';','\t',','].reduce((a,b)=>first.split(b).length>first.split(a).length?b:a);
+  const rows=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===d){r.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';rows.push(r);r=[]}
+    else f+=c}
+  if(f!==''||r.length){r.push(f);rows.push(r)}
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function csvConvert(){
+  const{rows,hdr,map,inv}=CSV,body=hdr?rows.slice(1):rows,out=[];let bad=0;
+  body.forEach(r=>{
+    const date=parseDate(r[map.date]),a=parseAmt(r[map.amount]),desc=(r[map.desc]||'').trim();
+    if(!date||isNaN(a)||a===0){bad++;return}
+    const v=inv?-a:a;
+    out.push({date,type:v<0?'exp':'inc',amount:Math.abs(v),note:desc,cat:v<0?guess(desc):'Доход'});
+  });
+  return{out,bad};
+}
+function renderCsv(){
+  const b=$('csvbox');if(!b)return;
+  if(!CSV){b.innerHTML='<div class="sm mut" style="margin-top:8px">Выберите CSV-файл выписки. Разделитель определяется автоматически. Отрицательные суммы считаются расходами.</div>';return}
+  const{rows,hdr,map}=CSV,head=hdr?rows[0]:rows[0].map((_,i)=>'Колонка '+(i+1));
+  const opt=k=>head.map((h,i)=>`<option value="${i}" ${map[k]==i?'selected':''}>${esc(h)}</option>`).join('');
+  const{out,bad}=csvConvert();
+  b.innerHTML=`<div class="chk"><input type="checkbox" id="csvhdr" data-csv="hdr" ${hdr?'checked':''}><label style="margin:0">Первая строка — заголовки</label></div>
+  <div class="row"><div><label>Дата</label><select data-csv="date">${opt('date')}</select></div><div><label>Сумма</label><select data-csv="amount">${opt('amount')}</select></div><div><label>Описание</label><select data-csv="desc">${opt('desc')}</select></div></div>
+  <div class="chk"><input type="checkbox" data-csv="inv" ${CSV.inv?'checked':''}><label style="margin:0">Инвертировать знак (если расходы положительные)</label></div>
+  <div class="sm mut">Распознано: <b class="mono">${out.length}</b>, пропущено: <b class="mono">${bad}</b>. Превью (первые 12):</div>
+  <div class="tbl"><table><tr><th>Дата</th><th>Тип</th><th>Сумма</th><th>Категория</th><th>Описание</th></tr>${out.slice(0,12).map(o=>`<tr><td class="mono">${o.date}</td><td>${o.type==='exp'?'Расход':'Доход'}</td><td class="mono">${fmt(o.amount)}</td><td>${esc(o.cat)}</td><td>${esc(o.note.slice(0,40))}</td></tr>`).join('')}</table></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-act="csvsave" ${out.length?'':'disabled'}>Сохранить ${out.length}</button><button class="btn sec" data-act="csvcancel">Отмена</button></div>`;
+}
+function csvLoad(text){
+  const rows=parseCSV(text);if(rows.length<2){toast('Файл пуст или не читается');return}
+  const h=rows[0].map(x=>x.toLowerCase());
+  const find=(re,d)=>{const i=h.findIndex(x=>re.test(x));return i>=0?i:d};
+  CSV={rows,hdr:true,inv:false,map:{date:find(/дат|date/,0),amount:find(/сумм|amount|sum|value/,1),desc:find(/опис|назнач|descr|merchant|detail|payee|получ/,Math.min(2,rows[0].length-1))}};
+  renderCsv();
+}
+
+const NAMES={crypto:'Крипта',meme:'Мемкоины',trade:'Торговля'};
+function rAssets(k){
+  const list=S.assets[k],T=sec(k),pc=T.cost?T.pnl/T.cost*100:0,trade=k==='trade';
+  return `${k==='meme'?'<div class="warn">⚠ Высокий риск: мемкоины отличаются экстремальной волатильностью и риском полной потери депозита.</div>':''}
+  <div class="card"><h2><span>${NAMES[k]}${k==='meme'?'<span class="badge risk">high risk</span>':''}</span></h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="mini"><span class="mut sm">Стоимость</span><b class="mono">${money(T.val)}</b></div><div class="mini"><span class="mut sm">PnL</span><b class="mono ${cls(T.pnl)}">${sgn(T.pnl)}</b></div><div class="mini"><span class="mut sm">PnL %</span><b class="mono ${cls(pc)}">${pc>=0?'+':''}${pc.toFixed(2)}%</b></div></div>
+  <div class="sm mut" style="margin-top:10px">${S.set.deductCash?'Включено списание стоимости покупки из кэша.':'Позиции входят в общий капитал на главной. Списание из кэша при покупке можно включить в настройках.'}</div></div>
+
+  <div class="card"><h2><span>➕ Добавить позицию</span></h2><form data-form="asset" data-k="${k}">
+  <div class="row"><div><label>Тикер</label><input name="tk" required placeholder="${trade?'NQ / MNQ / AAPL':k==='meme'?'SOL / MEME':'BTC / SOL'}" style="text-transform:uppercase"></div>
+  <div><label>Количество</label><input name="qty" inputmode="decimal" required></div>
+  <div><label>Цена входа</label><input name="entry" inputmode="decimal" required></div>
+  <div><label>Текущая цена</label><input name="cur" inputmode="decimal" placeholder="= цене входа"></div></div>
+  ${trade?`<div class="row"><div><label>Инструмент</label><select name="kind"><option>Фьючерсы</option><option>Акции</option><option>Форекс</option></select></div><div><label>Сторона</label><select name="side"><option value="long">Long</option><option value="short">Short</option></select></div></div>`:''}
+  <div class="row"><div style="grid-column:1/-1"><label>Заметка</label><input name="note" placeholder="Таймфрейм, тезис, риск…"></div></div><button class="btn">Добавить позицию</button></form></div>
+
+  <div class="card"><h2><span>💼 Позиции <span class="badge mono">${list.length}</span></span></h2>${list.map(p=>{const x=pos(p);return `<div class="pos"><div class="t"><div><b class="mono" style="font-size:15px">${esc(p.tk)}</b>${p.kind?`<span class="badge">${esc(p.kind)}</span>`:''}${p.side==='short'?'<span class="badge risk">short</span>':''}${k==='meme'?'<span class="badge risk">риск</span>':''}</div><button class="x" data-act="delasset" data-k="${k}" data-v="${p.id}">×</button></div>
+  <div class="d"><div><span class="mut">Кол-во</span><br><span class="mono">${+p.qty}</span></div><div><span class="mut">Вход</span><br><span class="mono">${+p.entry}</span></div><div><span class="mut">Текущая</span><br><input class="mono" data-price="${p.id}" data-k="${k}" inputmode="decimal" value="${+p.cur}"></div><div><span class="mut">Стоимость</span><br><span class="mono">${money(x.val)}</span></div><div><span class="mut">PnL</span><br><b class="mono ${cls(x.pnl)}">${sgn(x.pnl)} (${x.pct>=0?'+':''}${x.pct.toFixed(2)}%)</b></div></div>
+  ${p.note?`<div class="sm mut" style="margin-top:8px">${esc(p.note)}</div>`:''}</div>`}).join('')||'<div class="mut">Позиций пока нет.</div>'}</div>`;
+}
+
+function summary(){
+  const sp=monthSpend(),T=totals(),m=mkey();
+  const exp=Object.entries(sp).sort((a,b)=>b[1]-a[1]),tot=exp.reduce((a,x)=>a+x[1],0);
+  const inc=S.tx.filter(t=>t.type==='inc'&&t.date.slice(0,7)===m).reduce((a,t)=>a+t.amount,0);
+  const w=new Date(Date.now()-7*864e5),wk=S.tx.filter(t=>t.type==='exp'&&t.date>=today(w)).reduce((a,t)=>a+t.amount,0);
+  const rec=S.rec.filter(r=>r.type!=='inc').reduce((a,r)=>a+r.amount,0);
+  let s=`Валюта: ${cur()}\nМесяц: ${m}\nДоход за месяц: ${fmt(inc)}\nРасходы за месяц: ${fmt(tot)}\nРасходы за последние 7 дней: ${fmt(wk)}\nРегулярные платежи в месяц: ${fmt(rec)}\n\nТраты по категориям:\n`;
+  s+=exp.map(([c,v])=>`- ${c}: ${fmt(v)} (${tot?(v/tot*100).toFixed(0):0}%)`).join('\n')||'- нет данных';
+  s+='\n\nЛимиты:\n'+(Object.entries(S.limits).map(([c,l])=>`- ${c}: потрачено ${fmt(sp[c]||0)} из ${fmt(l)}`).join('\n')||'- не заданы');
+  s+=`\n\nКапитал: кэш ${fmt(T.cash)}, крипта ${fmt(T.crypto.val)}, мемкоины ${fmt(T.meme.val)}, торговля ${fmt(T.trade.val)}, всего ${fmt(T.total)}`;
+  return s;
+}
+const fullPrompt=()=>ROLE+'\n\nДанные:\n'+summary();
+function rAI(){
+  return `<div class="card"><h2><span>✦ ИИ-анализ финансов (Gemini)</span></h2><div class="mut sm" style="margin-bottom:12px">${esc(ROLE)}</div>
+  <label>Gemini API-ключ (хранится только в localStorage этого браузера)</label><input type="password" id="gkey" value="${esc(S.set.key)}" placeholder="AIza..." autocomplete="off">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" data-act="runai">Разобрать траты</button><button class="btn sec" data-act="copyprompt">Скопировать промпт</button></div>
+  <div class="sm mut" style="margin-top:8px">Без ключа — скопируйте промпт и вставьте в любой чат с ИИ.</div>
+  <div id="aiout">${AIOUT?`<div class="out">${esc(AIOUT)}</div>`:''}</div></div>
+  <div class="card"><h3 style="margin-top:0">Сводка, которая уходит на разбор</h3><pre>${esc(summary())}</pre></div>`;
+}
+async function runAI(){
+  const k=($('gkey')?.value||S.set.key||'').trim();
+  if(!k){toast('Укажите API-ключ или скопируйте промпт');return}
+  S.set.key=k;persist();
+  const o=$('aiout');o.innerHTML='<div class="out">Анализирую траты и лимиты…</div>';
+  try{
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},
+      body:JSON.stringify({systemInstruction:{parts:[{text:ROLE}]},contents:[{role:'user',parts:[{text:'Данные:\n'+summary()}]}]})});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));
+    AIOUT=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('')||'Пустой ответ';
+  }catch(e){AIOUT='Ошибка: '+e.message}
+  o.innerHTML=`<div class="out">${esc(AIOUT)}</div>`;
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+  toast('Скопировано');
+}
+
+const baseUrl=()=>location.protocol==='file:'?'https://ВАШ-ДОМЕН/budget-finance.html':location.origin+location.pathname;
+function rSet(){
+  const ex=baseUrl()+'?add=1&amount=12.5&merchant=Coffee&cat=Еда';
+  return `<div class="card"><h2><span>⚙ Основные настройки</span></h2><div class="row"><div><label>Стартовый баланс (кэш)</label><input id="sstart" inputmode="decimal" value="${+S.set.start||0}"></div><div><label>Символ валюты</label><input id="scur" maxlength="4" value="${esc(cur())}"></div></div>
+  <label class="chk"><input type="checkbox" id="sdeduct" ${S.set.deductCash?'checked':''}><span>Списывать стоимость покупки позиции из кэша как расход</span></label></div>
+
+  <div class="card"><h2><span> Автозапись с Apple Wallet (iOS Shortcuts)</span></h2>
+  <div class="mut sm">У браузера нет прямого доступа к Apple Pay. Рабочий способ: «Быстрые команды» iOS открывают ссылку на страницу по HTTPS и передают сумму и название продавца.</div>
+  <ol><li>Откройте <b>Команды</b> → <b>Автоматизация</b> → <b>+</b> → <b>Транзакция</b> (Wallet) → выберите карты → <b>Запускать сразу</b>.</li>
+  <li>Добавьте действие <b>Открыть URL</b> со ссылкой ниже, подставив переменные «Сумма» и «Продавец» из события транзакции.</li>
+  <li>Страница должна лежать на <code>https://</code> хостинге и открываться в том же браузере, где хранится <code>localStorage</code>.</li></ol>
+  <label>Шаблон ссылки</label><pre id="exurl">${esc(ex)}</pre>
+  <div class="sm mut" style="margin-top:6px">Параметры: <code>add=1</code>, <code>amount</code>, <code>merchant</code>, <code>cat</code>, <code>type=inc</code> (доход), <code>date=YYYY-MM-DD</code>.</div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sec" data-act="copyurl">Скопировать шаблон</button><button class="btn sec" data-act="testurl">Проверить (тест-расход)</button></div></div>
+
+  <div class="card"><h2><span>💾 Данные и резервные копии</span></h2><div style="display:flex;gap:8px;flex-wrap:wrap">
+  <button class="btn sec" data-act="export">Экспорт JSON</button><label class="btn sec" style="margin:0;cursor:pointer">Импорт JSON<input type="file" id="jsonfile" accept=".json" hidden></label>
+  <button class="btn sec" data-act="demo">Загрузить демо</button><button class="btn dng" data-act="reset">Стереть всё</button></div></div>`;
+}
+function demo(){
+  const rnd=(a,b)=>a+Math.random()*(b-a),cs=[['Еда',3,25],['Транспорт',2,15],['Развлечения',8,40],['Покупки',10,60],['Здоровье',5,30]];
+  S.set.start=1500;
+  for(let i=0;i<30;i++){const d=new Date(Date.now()-i*864e5);cs.forEach(([c,a,b])=>{if(Math.random()<.35)addTx({cat:c,amount:+rnd(a,b).toFixed(2),date:today(d),note:c+' demo'})})}
+  addTx({type:'inc',cat:'Зарплата',amount:2400,date:today(new Date(Date.now()-12*864e5)),note:'Зарплата'});
+  S.limits={Еда:250,Развлечения:120,Покупки:150};
+  S.rec=[{id:uid(),name:'Аренда',amount:600,cat:'Жильё',day:1,type:'exp'},{id:uid(),name:'Spotify',amount:9.99,cat:'Подписки',day:5,type:'exp'}];
+  S.assets.crypto=[{id:uid(),tk:'BTC',qty:.05,entry:60000,cur:68000,note:'спот'},{id:uid(),tk:'ETH',qty:1,entry:3200,cur:2900,note:''}];
+  S.assets.meme=[{id:uid(),tk:'PEPE',qty:5e6,entry:.000008,cur:.000006,note:'риск'}];
+  S.assets.trade=[{id:uid(),tk:'AAPL',qty:5,entry:180,cur:195,note:'',kind:'Акции',side:'long'},{id:uid(),tk:'EURUSD',qty:1000,entry:1.09,cur:1.08,note:'',kind:'Форекс',side:'short'}];
+  const T=totals().total;let v=T,a=[];
+  for(let i=0;i<30;i++){a.unshift({t:Date.now()-i*864e5,total:v});v+=rnd(-.03,.03)*T}
+  S.snaps=a.map(s=>({t:s.t,total:s.total}));
+  commit();
+}
+
+const ACT={
+  tab:v=>{TAB=v;render();scrollTo(0,0)},
+  base:v=>{S.set.base=v;persist();render()},
+  deltx:v=>{S.tx=S.tx.filter(t=>t.id!==v);commit()},
+  dellim:v=>{delete S.limits[v];commit()},
+  delrec:v=>{S.rec=S.rec.filter(r=>r.id!==v);commit()},
+  payrec:v=>{const r=S.rec.find(x=>x.id===v);if(!r)return;const n=new Date(),last=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
+    addTx({type:r.type,amount:r.amount,cat:r.cat,note:r.name+' (регулярный)',date:today(new Date(n.getFullYear(),n.getMonth(),Math.min(r.day,last)))});r.done=mkey();commit();toast('Записано')},
+  csvsave:()=>{const{out}=csvConvert();let n=0;
+    out.forEach(o=>{if(!S.tx.some(t=>t.date===o.date&&t.amount===o.amount&&t.note===o.note&&t.type===o.type)){addTx(Object.assign({src:'csv'},o));n++}});
+    CSV=null;commit();toast(`Импортировано: ${n}, дубликатов: ${out.length-n}`)},
+  csvcancel:()=>{CSV=null;renderCsv()},
+  delasset:(v,el)=>{const k=el.dataset.k;S.assets[k]=S.assets[k].filter(p=>p.id!==v);commit()},
+  runai:()=>runAI(),
+  copyprompt:()=>copyText(fullPrompt()),
+  copyurl:()=>copyText(baseUrl()+'?add=1&amount=12.5&merchant=Coffee&cat=Еда'),
+  testurl:()=>{addTx({amount:12.5,cat:'Еда',note:'Coffee (тест)'});commit();toast('Тестовый расход добавлен')},
+  export:()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='budget-finance-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},
+  demo:()=>{if(!S.tx.length||confirm('Демо-данные добавятся к текущим. Продолжить?'))demo()},
+  reset:()=>{if(confirm('Стереть все данные безвозвратно?')){S=JSON.parse(JSON.stringify(DEF));snap();persist();render()}}
+};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act])ACT[a.dataset.act](a.dataset.v,a)});
+document.addEventListener('pointerdown',e=>{if(e.target.id==='chart'){chartHover(e)}});
+document.addEventListener('pointermove',e=>{if(e.target.id==='chart'&&e.buttons)chartHover(e)});
+window.addEventListener('resize',()=>{if(TAB==='home')drawChart()});
+
+const FORMS={
+  tx:f=>{const a=Math.abs(parseAmt(f.get('amount')));if(!a)return toast('Введите сумму');
+    addTx({type:f.get('type'),amount:a,cat:f.get('cat').trim()||'Другое',date:f.get('date')||today(),note:f.get('note').trim()});commit();toast('Добавлено')},
+  lim:f=>{const a=Math.abs(parseAmt(f.get('amount')));if(!a)return;S.limits[f.get('cat').trim()]=a;commit()},
+  rec:f=>{const a=Math.abs(parseAmt(f.get('amount')));if(!a)return;
+    S.rec.push({id:uid(),name:f.get('name').trim(),amount:a,cat:f.get('cat').trim(),day:Math.min(31,Math.max(1,+f.get('day')||1)),type:f.get('type')});commit()},
+  asset:(f,form)=>{const k=form.dataset.k,qty=parseAmt(f.get('qty')),en=parseAmt(f.get('entry'));
+    if(isNaN(qty)||isNaN(en))return toast('Проверьте количество и цену');
+    let c=parseAmt(f.get('cur'));if(isNaN(c))c=en;
+    const qAbs=Math.abs(qty),eAbs=Math.abs(en),cAbs=Math.abs(c);
+    const p={id:uid(),tk:f.get('tk').trim().toUpperCase(),qty:qAbs,entry:eAbs,cur:cAbs,note:f.get('note').trim()};
+    if(k==='trade'){p.kind=f.get('kind');p.side=f.get('side')}
+    S.assets[k].push(p);
+    if(S.set.deductCash&&qAbs*eAbs>0){
+      addTx({type:'exp',amount:+(qAbs*eAbs).toFixed(2),cat:NAMES[k],note:`Покупка ${p.tk} (${qAbs})`});
+    }
+    commit();toast('Позиция добавлена')}
+};
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();FORMS[f.dataset.form](new FormData(f),f)});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='csvfile'){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>csvLoad(String(r.result));r.readAsText(f,'utf-8');return}
+  if(t.dataset.csv&&CSV){const k=t.dataset.csv;if(k==='hdr')CSV.hdr=t.checked;else if(k==='inv')CSV.inv=t.checked;else CSV.map[k]=+t.value;renderCsv();return}
+  if(t.dataset.price){const v=parseAmt(t.value),p=S.assets[t.dataset.k].find(x=>x.id===t.dataset.price);if(p&&!isNaN(v)){p.cur=Math.abs(v);commit()}return}
+  if(t.id==='gkey'){S.set.key=t.value.trim();persist();return}
+  if(t.id==='sstart'){S.set.start=parseAmt(t.value)||0;commit();return}
+  if(t.id==='scur'){S.set.cur=t.value.trim()||'$';commit();return}
+  if(t.id==='sdeduct'){S.set.deductCash=t.checked;persist();toast(t.checked?'Списание из кэша включено':'Списание из кэша выключено');return}
+  if(t.id==='jsonfile'){const f=t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=='object'||!Array.isArray(o.tx))throw new Error('неверный формат');localStorage.setItem(KEY,JSON.stringify(o));S=load();persist();render();toast('Импортировано')}catch(err){toast('Ошибка: '+err.message)}};r.readAsText(f)}
+});
+
+(function init(){
+  const p=new URLSearchParams(location.search);
+  if(p.get('add')==='1'){
+    const a=Math.abs(parseAmt(p.get('amount')));
+    if(a){
+      const d=parseDate(p.get('date'))||today(),m=(p.get('merchant')||p.get('note')||'').trim();
+      addTx({type:p.get('type')==='inc'?'inc':'exp',amount:a,cat:(p.get('cat')||'').trim()||guess(m),date:d,note:m||'Apple Wallet',src:'url'});
+      TAB='budget';setTimeout(()=>toast(`Записано: ${m||'Apple Wallet'} ${fmt(a)} ${cur()}`),300);
+    }else setTimeout(()=>toast('Ссылка без корректной суммы'),300);
+    history.replaceState(null,'',location.pathname);
+  }
+  if(!S.snaps.length)snap();else if(p.get('add')==='1')snap();
+  persist();render();
+})();
+</script>
+</body>
+</html>
